@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zed keybinds</title>
+<style>
+  /* Catppuccin Mocha, matching the Zed theme; Latte when the OS is light. */
+  :root {
+    --base: #1e1e2e; --mantle: #181825; --crust: #11111b;
+    --surface0: #313244; --surface1: #45475a; --surface2: #585b70;
+    --overlay0: #6c7086; --overlay1: #7f849c;
+    --text: #cdd6f4; --subtext1: #bac2de; --subtext0: #a6adc8;
+    --mauve: #cba6f7; --pink: #f5c2e7; --peach: #fab387; --yellow: #f9e2af;
+    --green: #a6e3a1; --teal: #94e2d5; --sky: #89dceb; --blue: #89b4fa;
+    --lavender: #b4befe; --flamingo: #f2cdcd; --red: #f38ba8;
+    --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px -12px rgba(0,0,0,.6);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --base: #eff1f5; --mantle: #e6e9ef; --crust: #dce0e8;
+      --surface0: #ccd0da; --surface1: #bcc0cc; --surface2: #acb0be;
+      --overlay0: #9ca0b0; --overlay1: #8c8fa1;
+      --text: #4c4f69; --subtext1: #5c5f77; --subtext0: #6c6f85;
+      --mauve: #8839ef; --pink: #ea76cb; --peach: #fe640b; --yellow: #df8e1d;
+      --green: #40a02b; --teal: #179299; --sky: #04a5e5; --blue: #1e66f5;
+      --lavender: #7287fd; --flamingo: #dd7878; --red: #d20f39;
+      --shadow: 0 8px 24px -14px rgba(76,79,105,.45);
+      color-scheme: light;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--mauve) 14%, transparent), transparent 60%),
+      radial-gradient(900px 400px at 100% 0%, color-mix(in srgb, var(--blue) 10%, transparent), transparent 60%),
+      var(--base);
+    background-attachment: fixed;
+    color: var(--text);
+    font: 15px/1.5 ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, kbd, .mono { font-family: "Lilex Nerd Font Mono", "Lilex", ui-monospace, "SF Mono", Menlo, monospace; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+  /* Header */
+  header.top {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--base) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid color-mix(in srgb, var(--surface0) 70%, transparent);
+  }
+  .bar { display: flex; align-items: center; gap: 18px; padding: 14px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--mauve), var(--blue));
+    color: var(--crust); font-weight: 800; font-size: 18px;
+  }
+  .brand h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+  .brand small { display: block; color: var(--overlay1); font-size: 12px; }
+  .search { flex: 1; position: relative; }
+  .search input {
+    width: 100%; padding: 10px 14px 10px 38px; border-radius: 12px;
+    border: 1px solid var(--surface0); background: var(--mantle); color: var(--text);
+    font: inherit; outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .search input:focus { border-color: var(--mauve); box-shadow: 0 0 0 4px color-mix(in srgb, var(--mauve) 20%, transparent); }
+  .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--overlay0); }
+  .search .hint { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); }
+  .seg { display: flex; background: var(--mantle); border: 1px solid var(--surface0); border-radius: 12px; padding: 3px; }
+  .seg button {
+    border: 0; background: none; color: var(--subtext0); font: inherit; font-size: 13px;
+    padding: 6px 12px; border-radius: 9px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--surface0); color: var(--text); }
+  .count { color: var(--overlay1); font-size: 12px; min-width: 88px; text-align: right; }
+
+  /* Hero */
+  .hero { padding: 40px 0 8px; }
+  .hero h2 { font-size: 34px; letter-spacing: -.02em; margin: 0 0 6px; }
+  .hero h2 span {
+    background: linear-gradient(90deg, var(--mauve), var(--pink) 45%, var(--peach));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { margin: 0; color: var(--subtext0); max-width: 720px; }
+  .leaders { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 6px; }
+  .leaders a {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text);
+    padding: 8px 14px 8px 8px; border-radius: 999px; background: var(--mantle);
+    border: 1px solid var(--surface0); transition: transform .12s, border-color .12s;
+  }
+  .leaders a:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .leaders a b { font-weight: 600; }
+  .leaders a em { font-style: normal; color: var(--overlay1); font-size: 12px; }
+
+  /* Keys */
+  .keys { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  kbd {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px;
+    padding: 0 7px; border-radius: 7px; font-size: 13px; line-height: 1; color: var(--text);
+    background: linear-gradient(var(--surface0), color-mix(in srgb, var(--surface0) 70%, var(--mantle)));
+    border: 1px solid var(--surface1); border-bottom-width: 2px; white-space: nowrap;
+  }
+  kbd.leader { color: var(--accent, var(--mauve)); border-color: color-mix(in srgb, var(--accent, var(--mauve)) 45%, var(--surface1)); font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+  .small kbd { height: 22px; min-width: 22px; font-size: 12px; padding: 0 6px; border-radius: 6px; }
+
+  /* Your keybinds */
+  section { margin: 34px 0; }
+  .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .section-head h3 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .section-head p { margin: 0; color: var(--overlay1); font-size: 13px; }
+  .grid { columns: 3 340px; column-gap: 16px; }
+  .grid .card { break-inside: avoid; margin-bottom: 16px; }
+  .card {
+    position: relative; background: color-mix(in srgb, var(--mantle) 88%, transparent);
+    border: 1px solid var(--surface0); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 20%, transparent));
+  }
+  .card header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px 10px; }
+  .card h4 { margin: 0; font-size: 15px; display: flex; align-items: center; gap: 9px; }
+  .card h4 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .row {
+    display: grid; grid-template-columns: minmax(130px, auto) 1fr; gap: 14px; align-items: center;
+    padding: 9px 18px; border-top: 1px solid color-mix(in srgb, var(--surface0) 55%, transparent);
+  }
+  .row:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  .desc { min-width: 0; }
+  .desc .what { font-weight: 550; }
+  .desc .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; font-size: 12px; color: var(--overlay1); }
+  .tag {
+    font-size: 11px; padding: 1px 7px; border-radius: 999px; overflow-wrap: anywhere;
+    background: color-mix(in srgb, var(--surface0) 70%, transparent); color: var(--subtext0);
+  }
+  .tag.ns { color: var(--accent, var(--subtext0)); background: color-mix(in srgb, var(--accent, var(--surface0)) 14%, transparent); }
+  .tag.ctx { font-family: inherit; }
+  .tag.replaces { color: var(--peach); background: color-mix(in srgb, var(--peach) 12%, transparent); }
+  .tag.shadowed { color: var(--peach); background: color-mix(in srgb, var(--peach) 12%, transparent); }
+
+  /* Defaults */
+  .defaults details {
+    background: color-mix(in srgb, var(--mantle) 70%, transparent); border: 1px solid var(--surface0);
+    border-radius: 12px; margin-bottom: 8px; overflow: hidden;
+  }
+  .defaults summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; font-size: 13px; color: var(--subtext1);
+  }
+  .defaults summary::-webkit-details-marker { display: none; }
+  .defaults summary::before { content: "›"; color: var(--overlay0); font-size: 16px; transition: transform .15s; width: 10px; }
+  .defaults details[open] summary::before { transform: rotate(90deg); }
+  .defaults summary code { color: var(--text); font-size: 12.5px; }
+  .defaults summary .n { margin-left: auto; color: var(--overlay0); font-size: 12px; }
+  .drow {
+    display: grid; grid-template-columns: 220px 1fr auto; gap: 14px; align-items: center;
+    padding: 6px 14px 6px 34px; border-top: 1px solid color-mix(in srgb, var(--surface0) 45%, transparent); font-size: 13.5px;
+  }
+  .drow:hover { background: color-mix(in srgb, var(--surface0) 30%, transparent); }
+  .drow .act { color: var(--overlay1); font-size: 12px; text-align: right; }
+  .drow.is-shadowed .what { text-decoration: line-through; text-decoration-color: var(--peach); color: var(--subtext0); }
+  .drow.unbound .what { color: var(--overlay0); font-style: italic; }
+  .src-title { display: flex; align-items: center; gap: 10px; margin: 22px 0 10px; font-size: 14px; color: var(--subtext0); text-transform: uppercase; letter-spacing: .08em; }
+  .src-title::after { content: ""; flex: 1; height: 1px; background: var(--surface0); }
+
+  .empty { display: none; text-align: center; padding: 60px 0; color: var(--overlay1); }
+  footer { color: var(--overlay0); font-size: 12px; padding: 30px 0 50px; text-align: center; }
+  footer code { color: var(--subtext0); }
+  [hidden] { display: none !important; }
+  mark { background: color-mix(in srgb, var(--yellow) 35%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+
+  @media (max-width: 760px) {
+    .bar { flex-wrap: wrap; }
+    .brand small, .count { display: none; }
+    .drow { grid-template-columns: 1fr; gap: 4px; }
+    .drow .act { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div><h1>Zed keybinds</h1><small id="sub"></small></div>
+    </div>
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search keys, actions, contexts…" autocomplete="off" spellcheck="false">
+      <span class="hint small"><kbd>/</kbd></span>
+    </label>
+    <div class="seg" role="group" aria-label="Filter">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="mine" aria-pressed="false">Mine</button>
+      <button data-f="vim" aria-pressed="false">Vim</button>
+      <button data-f="zed" aria-pressed="false">Zed</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="hero">
+    <h2>Your <span>keybinds</span></h2>
+    <p>The bindings you set in <code>homes/modules/zed/default.nix</code> come first. Below them are Zed's own vim and editor defaults; a default you've replaced is struck through.</p>
+    <nav class="leaders" id="leaders"></nav>
+  </div>
+
+  <section id="mine">
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section class="defaults" id="defaults">
+    <div class="section-head"><h3>Zed defaults</h3><p id="defaults-sub"></p></div>
+    <div id="default-list"></div>
+  </section>
+
+  <div class="empty" id="empty">No keybinds match that search.</div>
+</main>
+
+<footer class="wrap" id="foot"></footer>
+
+<script>
+const DATA = /*__KEYBIND_DATA__*/null;
+if (!DATA) {
+  // Opened straight from the repo: build.py hasn't filled in the data yet.
+  document.querySelector("main").innerHTML =
+    `<div class="hero"><h2>This is the <span>template</span></h2>` +
+    `<p>The finished cheat sheet is built by home-manager and installed at ` +
+    `<code>~/.config/zed/keybinds.html</code>. Run <code>darwin-rebuild switch</code>, ` +
+    `then press <span class="small"><kbd class="leader">space</kbd> <kbd>?</kbd></span> in Zed.</p></div>`;
+  throw new Error("keybind data missing: open the built file, not the template");
+}
+const MAC = DATA.platform === "macos";
+
+// Friendly names for your own Zed tasks (see tasks in ../default.nix).
+const TASK_LABELS = {
+  open_claude: "Open Claude Code in Alacritty (tmux)",
+  open_codex: "Open Codex in Alacritty (tmux)",
+  open_alacritty: "Open Alacritty at the project root (tmux)",
+  open_keybinds: "Open this cheat sheet",
+};
+
+const GROUPS = [
+  { id: "agent",      title: "Agent",             leader: "space a",   accent: "mauve" },
+  { id: "agent-term", title: "Agent terminals",   leader: "space a t", accent: "pink" },
+  { id: "buffers",    title: "Buffers",           leader: "space b",   accent: "peach" },
+  { id: "find",       title: "Find",              leader: "space f",   accent: "yellow" },
+  { id: "lsp",        title: "Code intelligence", leader: "space l",   accent: "blue" },
+  { id: "leader",     title: "Leader",            leader: "space",     accent: "lavender" },
+  { id: "panes",      title: "Panes & tabs",                           accent: "teal" },
+  { id: "editor",     title: "Editor",                                 accent: "green" },
+  { id: "insert",     title: "Insert mode",                            accent: "sky" },
+  { id: "project",    title: "Project panel",                          accent: "flamingo" },
+  { id: "agentpanel", title: "Inside the agent panel",                 accent: "mauve" },
+];
+
+function groupOf(b) {
+  const c = b.context;
+  if (/ProjectPanel/.test(c)) return "project";
+  if (/AgentPanel/.test(c)) return "agentpanel";
+  if (/insert/.test(c)) return "insert";
+  const t = b.key.split(" ");
+  if (t[0] === "space" && t.length > 1) {
+    if (t[1] === "a" || t[1] === "shift-a") return t[2] === "t" ? "agent-term" : "agent";
+    if (t[1] === "b") return "buffers";
+    if (t[1] === "f") return "find";
+    if (t[1] === "l") return "lsp";
+    return "leader";
+  }
+  if (/^(ctrl-[hjkl]|[|-]|shift-[hl])$/.test(b.key)) return "panes";
+  return "editor";
+}
+
+/* ---------- formatting ---------- */
+
+const MODS = MAC
+  ? { cmd: "⌘", platform: "⌘", secondary: "⌘", ctrl: "⌃", alt: "⌥", shift: "⇧", fn: "fn" }
+  : { cmd: "Super", super: "Super", win: "Super", platform: "Super", secondary: "Ctrl", ctrl: "Ctrl", alt: "Alt", shift: "Shift", fn: "Fn" };
+const KEYNAMES = {
+  enter: "↵", escape: "Esc", backspace: "⌫", delete: "Del", tab: "⇥",
+  left: "←", right: "→", up: "↑", down: "↓", pageup: "PgUp", pagedown: "PgDn",
+  home: "Home", end: "End", insert: "Ins",
+};
+
+function strokeLabel(stroke) {
+  const mods = [];
+  let rest = stroke;
+  for (let m; (m = rest.match(/^(cmd|ctrl|alt|shift|fn|secondary|platform|super|win)-(.+)$/)); rest = m[2]) mods.push(m[1]);
+  let key = KEYNAMES[rest] || rest;
+  if (mods.includes("shift") && key.length === 1 && /[a-z]/.test(key)) key = key.toUpperCase();
+  const prefix = mods.map(m => MODS[m] || m);
+  return MAC ? prefix.join("") + key : [...prefix, key].join("+");
+}
+
+function el(tag, cls, ...kids) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  for (const k of kids) if (k != null) n.append(k);
+  return n;
+}
+
+function renderKeys(keystr) {
+  const wrap = el("span", "keys");
+  for (const s of keystr.split(" ").filter(Boolean)) {
+    if (s === "space") wrap.append(el("kbd", "leader", "space"));
+    else wrap.append(el("kbd", null, strokeLabel(s)));
+  }
+  return wrap;
+}
+
+function humanize(name) {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
+    .replace(/_/g, " ")
+    .split(" ")
+    .map((w, i) => (i === 0 || /^[A-Z0-9]{2,}$/.test(w) ? w : w.toLowerCase()))
+    .join(" ");
+}
+
+const GENERIC = new Set(["Toggle", "ToggleFocus", "OpenRecent", "Deploy", "Spawn", "Open", "Cancel", "Confirm"]);
+
+function describe(b) {
+  if (b.action == null) return "Unbound";
+  if (b.action === "task::Spawn" && b.args && b.args.task_name) {
+    return TASK_LABELS[b.args.task_name] || `Run task “${b.args.task_name}”`;
+  }
+  const [space, name] = b.action.includes("::") ? b.action.split("::") : ["", b.action];
+  // Names like file_finder::Toggle only make sense with their namespace.
+  if (space && GENERIC.has(name)) {
+    const where = humanize(space).toLowerCase();
+    return name === "Toggle" ? `Toggle ${where}` : `${humanize(name)} (${where})`;
+  }
+  return humanize(name);
+}
+
+function argsText(b) {
+  if (!b.args || typeof b.args !== "object") return b.args == null ? "" : JSON.stringify(b.args);
+  return Object.entries(b.args)
+    .filter(([k]) => !(b.action === "task::Spawn" && k === "task_name"))
+    .map(([k, v]) => `${k}: ${JSON.stringify(v)}`)
+    .join(", ");
+}
+
+const ns = a => (a && a.includes("::") ? a.split("::")[0] : "");
+
+function contextLabel(c) {
+  if (c === "Global") return "everywhere";
+  return c;
+}
+
+/* ---------- override detection ---------- */
+
+function tags(ctx) {
+  const t = new Set();
+  if (/insert/.test(ctx)) t.add("insert");
+  if (/vim_mode == normal|VimControl/.test(ctx)) t.add("normal");
+  if (/vim_mode == visual|VimControl/.test(ctx)) t.add("visual");
+  if (/ProjectPanel/.test(ctx)) t.add("project");
+  if (/AgentPanel/.test(ctx)) t.add("agentpanel");
+  if (!t.size && /^Editor\b/.test(ctx)) t.add("editor");
+  return t;
+}
+function overlaps(a, b) {
+  const editorish = s => ["editor", "normal", "visual", "insert"].some(x => s.has(x));
+  if ((a.has("editor") && editorish(b)) || (b.has("editor") && editorish(a))) return true;
+  for (const x of a) if (b.has(x)) return true;
+  return false;
+}
+
+const mine = DATA.bindings.filter(b => b.source === "mine");
+const defaults = DATA.bindings.filter(b => b.source !== "mine");
+for (const b of DATA.bindings) b._tags = tags(b.context);
+for (const d of defaults) {
+  if (d.action == null) continue;
+  for (const m of mine) {
+    if (m.key === d.key && overlaps(m._tags, d._tags)) {
+      d.shadowedBy = m;
+      (m.replaces ||= new Set()).add(d.action);
+    }
+  }
+}
+
+/* ---------- render ---------- */
+
+const rows = []; // { node, text, source, container }
+const haystack = b => [b.key, b.key.split(" ").map(s => (s === "space" ? "space" : strokeLabel(s))).join(" "),
+  b.action || "unbound", describe(b), argsText(b), b.context].join("  ").toLowerCase();
+
+document.getElementById("sub").textContent =
+  `${mine.length} yours · ${defaults.length} defaults · Zed ${DATA.version}`;
+
+const cards = document.getElementById("cards");
+const leaders = document.getElementById("leaders");
+for (const g of GROUPS) {
+  const items = mine.filter(b => groupOf(b) === g.id).sort((a, b) => a.key.localeCompare(b.key));
+  if (!items.length) continue;
+  const accent = `var(--${g.accent})`;
+  const card = el("article", "card");
+  card.id = "g-" + g.id;
+  card.style.setProperty("--accent", accent);
+  card.append(el("header", null,
+    el("h4", null, el("span", "dot"), g.title),
+    g.leader ? renderKeys(g.leader) : el("span", "tag", `${items.length}`)));
+  for (const b of items) {
+    const meta = el("div", "meta");
+    if (ns(b.action)) meta.append(el("code", "tag ns", b.action));
+    const extra = argsText(b);
+    if (extra) meta.append(el("code", "tag", extra));
+    if (b.replaces) meta.append(el("span", "tag replaces", "replaces " + [...b.replaces].join(", ")));
+    const row = el("div", "row", renderKeys(b.key), el("div", "desc", el("div", "what", describe(b)), meta));
+    if (b.action === "task::Spawn" && DATA.tasks[b.args?.task_name]) row.title = DATA.tasks[b.args.task_name];
+    card.append(row);
+    rows.push({ node: row, text: haystack(b), source: "mine", container: card });
+  }
+  cards.append(card);
+
+  if (g.leader) {
+    const a = el("a", null, renderKeys(g.leader), el("b", null, g.title), el("em", null, String(items.length)));
+    a.href = "#g-" + g.id;
+    a.style.setProperty("--accent", accent);
+    leaders.append(a);
+  }
+}
+
+const SOURCES = [
+  { id: "vim", title: "Vim mode" },
+  { id: "zed", title: "Zed editor & workspace" },
+];
+const list = document.getElementById("default-list");
+const groupsBySource = {};
+for (const s of SOURCES) {
+  const byCtx = new Map();
+  for (const d of defaults.filter(d => d.source === s.id)) {
+    if (!byCtx.has(d.context)) byCtx.set(d.context, []);
+    byCtx.get(d.context).push(d);
+  }
+  const title = el("div", "src-title", s.title);
+  title.dataset.source = s.id;
+  list.append(title);
+  groupsBySource[s.id] = { title, details: [] };
+  for (const [ctx, items] of byCtx) {
+    const det = el("details");
+    det.dataset.source = s.id;
+    const live = items.filter(d => d.action != null).length;
+    det.append(el("summary", null, el("code", null, contextLabel(ctx)), el("span", "n", `${live}`)));
+    for (const d of items) {
+      const what = el("div", "what", describe(d));
+      const desc = el("div", "desc", what);
+      if (d.shadowedBy) desc.append(el("div", "meta", el("span", "tag shadowed", "you use this key for: " + describe(d.shadowedBy))));
+      const row = el("div", "drow small", renderKeys(d.key), desc, el("code", "act", d.action || "—"));
+      if (d.shadowedBy) row.classList.add("is-shadowed");
+      if (d.action == null) row.classList.add("unbound");
+      det.append(row);
+      rows.push({ node: row, text: haystack(d), source: s.id, container: det });
+    }
+    list.append(det);
+    groupsBySource[s.id].details.push(det);
+  }
+}
+document.getElementById("defaults-sub").textContent =
+  `Bundled with Zed ${DATA.version}. Expand a context, or just search.`;
+
+document.getElementById("foot").innerHTML =
+  `Generated by home-manager from <code>homes/modules/zed/default.nix</code> and Zed ${DATA.version}'s bundled keymaps. ` +
+  `Open it from Zed with <span class="small">${renderKeys("space ?").outerHTML}</span> in normal mode.`;
+
+/* ---------- search & filter ---------- */
+
+const q = document.getElementById("q");
+const count = document.getElementById("count");
+let filter = "all";
+
+function apply() {
+  const terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const searching = terms.length > 0;
+  const visible = new Map();
+  let shown = 0;
+  for (const r of rows) {
+    const ok = (filter === "all" || filter === r.source) && terms.every(t => r.text.includes(t));
+    r.node.hidden = !ok;
+    if (ok) { shown++; visible.set(r.container, (visible.get(r.container) || 0) + 1); }
+  }
+  for (const card of cards.children) card.hidden = !visible.get(card);
+  document.getElementById("mine").hidden = ![...cards.children].some(c => !c.hidden);
+  document.getElementById("hero").hidden = searching || !(filter === "all" || filter === "mine");
+  let anyDefault = false;
+  for (const { title, details } of Object.values(groupsBySource)) {
+    let any = false;
+    for (const det of details) {
+      const n = visible.get(det) || 0;
+      det.hidden = n === 0;
+      if (searching) det.open = n > 0 && n <= 60;
+      any ||= n > 0;
+    }
+    title.hidden = !any;
+    anyDefault ||= any;
+  }
+  document.getElementById("defaults").hidden = !anyDefault;
+  document.getElementById("empty").style.display = shown ? "none" : "block";
+  count.textContent = searching || filter !== "all" ? `${shown} match${shown === 1 ? "" : "es"}` : `${shown} bindings`;
+}
+
+q.addEventListener("input", apply);
+for (const btn of document.querySelectorAll(".seg button")) {
+  btn.addEventListener("click", () => {
+    filter = btn.dataset.f;
+    for (const b of document.querySelectorAll(".seg button")) b.setAttribute("aria-pressed", String(b === btn));
+    apply();
+  });
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); q.select(); }
+  else if (e.key === "Escape") {
+    if (q.value) { q.value = ""; apply(); } else q.blur();
+  }
+});
+apply();
+</script>
+</body>
+</html>

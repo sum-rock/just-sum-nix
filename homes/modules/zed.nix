@@ -160,7 +160,7 @@ in
       # https://support.atlassian.com/atlassian-rovo-mcp-server/docs/setting-up-ides/
       context_servers = {
         atlassian = {
-          url = "https://mcp.atlassian.com/v1/mcp/authv2";
+          url = "https://mcp.atlassian.com/v2/mcp";
         };
       };
 
