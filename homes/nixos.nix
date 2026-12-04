@@ -24,7 +24,7 @@
   };
 
   home-manager.users.${config.primaryUser} = {
-    imports = [ modules/zed.nix ];
+    imports = [ ./modules/zed ];
     services = {
       nextcloud-client.enable = true;
     };

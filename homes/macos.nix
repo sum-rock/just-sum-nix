@@ -32,7 +32,7 @@ in
   home-manager.useUserPackages = true;
 
   home-manager.users.${config.primaryUser} = {
-    imports = [ ./modules/zed.nix ];
+    imports = [ ./modules/zed ];
     home = {
       username = "${config.primaryUser}";
       homeDirectory = "${config.home-dir-path}";
