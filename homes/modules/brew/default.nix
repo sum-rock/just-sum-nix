@@ -27,6 +27,7 @@
       "spotify"
       "macshot"
       "logseq"
+      "claude"
     ];
   };
 }
