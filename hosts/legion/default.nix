@@ -16,8 +16,8 @@
     nix-impermanence.nixosModules.impermanence
   ];
 
-  # This solves issues related to waking from sleep.
-  hardware.nvidia.powerManagement.enable = false;
+  # Preserve GPU memory across suspend so the dock displays work after resume.
+  hardware.nvidia.powerManagement.enable = true;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
