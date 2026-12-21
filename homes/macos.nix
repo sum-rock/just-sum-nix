@@ -19,6 +19,7 @@ in
     ./modules/ranger
     ./modules/direnv
     ./modules/brew
+    ./modules/karabiner
   ];
 
   home-dir-path = "/Users/${config.primaryUser}";
